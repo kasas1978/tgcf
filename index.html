@@ -49,6 +49,8 @@
   .btns button{flex:1;border-radius:10px;padding:13px 6px;font-size:1.05rem;font-weight:800;
     font-family:inherit;cursor:pointer;background:var(--input);color:var(--text);border:1px solid #4b5563}
   .btns button:active,.btns button.on{background:var(--orange);border-color:var(--orange)}
+  .ritmo{margin-top:12px;text-align:center;color:var(--purple);font-weight:800;font-size:1rem}
+  .ritmo b{color:var(--orange);font-size:1.3rem}
   .note{font-size:.85rem;color:#9ca3af;margin-top:10px}
   footer{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid #1f2937;
     text-align:center;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
@@ -100,6 +102,7 @@
       <span>:</span>
       <input id="carrera_s" type="number" inputmode="numeric" min="0" max="59" placeholder="Seg">
     </div>
+    <div class="ritmo" id="ritmo" hidden></div>
   </section>
 
   <section class="card" id="c_agilidad">
@@ -167,7 +170,11 @@ function calc(){
   // 3. Carrera
   c=col('carrera',g,sexo);
   mm=num($('carrera_m').value); ss=num($('carrera_s').value);
-  res.carrera = (mm==null&&ss==null)?null:ptsMenos(TABLAS.carrera,c,(mm||0)*60+(ss||0));
+  const tc=(mm||0)*60+(ss||0);
+  res.carrera = (mm==null&&ss==null)?null:ptsMenos(TABLAS.carrera,c,tc);
+  const rt=$('ritmo');
+  rt.hidden = tc<=0;
+  if(tc>0) rt.innerHTML='Ritmo: <b>'+fmtMS(Math.round(tc/2))+'</b> /km';
 
   // 4. Agilidad (solo hasta 45 años)
   $('c_agilidad').classList.toggle('off',!conAgilidad);
