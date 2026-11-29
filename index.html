@@ -60,12 +60,18 @@
   .nota{color:var(--purple);margin-top:2px;font-size:1.05rem}
   .nota b{color:var(--orange)}
   .apto{margin-top:4px;font-weight:800;font-size:.95rem}
+  #upd{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--orange);color:#fff;font-weight:800;
+    padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  #upd[hidden]{display:none}
+  #upd button{background:#fff;color:#7e22ce;border:0;border-radius:8px;padding:8px 14px;min-height:40px;font-weight:900;font-family:inherit}
 </style>
 </head>
 <body>
+<div id="upd" hidden role="status"><span id="updt">Hay una versión nueva</span><button id="updb" type="button">Actualizar</button></div>
 <header>
   <h1>TGCF</h1>
- </header>
+  <p>v<span id="ver"></span></p>
+</header>
 <main>
   <section class="card">
     <label for="sexo">Sexo aspirante</label>
@@ -231,6 +237,14 @@ $('bMin').onclick=()=>rellenar(MINIMO,'bMin');
 $('bMax').onclick=()=>rellenar(100,'bMax');
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{$('bMin').classList.remove('on');$('bMax').classList.remove('on');calc();}));
 calc();
+
+const VERSION='1.1';$('ver').textContent=VERSION;
+async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
+  if(m&&m[1]!==VERSION){$('updt').textContent='Versión '+m[1]+' disponible';$('upd').hidden=false}}catch(e){}}
+$('updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
+  await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}location.reload()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
+['focus','pageshow'].forEach(e=>addEventListener(e,chk));setInterval(chk,300000);chk();
 
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
