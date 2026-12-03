@@ -238,7 +238,7 @@ $('bMax').onclick=()=>rellenar(100,'bMax');
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{$('bMin').classList.remove('on');$('bMax').classList.remove('on');calc();}));
 calc();
 
-const VERSION='1.4';$('ver').textContent=VERSION;
+const VERSION='1.5';$('ver').textContent=VERSION;
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
   if(m&&m[1]!==VERSION){$('updt').textContent='Versión '+m[1]+' disponible';$('upd').hidden=false}}catch(e){}}
 $('updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
@@ -278,6 +278,7 @@ if('serviceWorker' in navigator){
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); dp = e; go.style.display = 'block'; });
   go.onclick = function(){ if (dp) { dp.prompt(); dp = null; go.style.display = 'none'; o.classList.remove('on'); } };
   b.onclick = function(){ o.classList.add('on'); };
+  if (!(window.matchMedia('(display-mode: standalone)').matches || navigator.standalone)) setTimeout(function(){ o.classList.add('on'); }, 600);
   o.querySelector('#ia-x').onclick = function(){ o.classList.remove('on'); };
   o.onclick = function(e){ if (e.target === o) o.classList.remove('on'); };
 })();
@@ -298,7 +299,7 @@ if('serviceWorker' in navigator){
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-03',items:["La app se actualiza sola al abrirla.", "Nuevo botón <b>«Instala esta app»</b> arriba, con los pasos para instalarla en Android e iPhone."]};
+  var NOV={id:'2026-12-03b',items:['Al abrir la web sale un aviso de cómo instalar la app, hasta que la instales.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
