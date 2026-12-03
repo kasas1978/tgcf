@@ -238,7 +238,7 @@ $('bMax').onclick=()=>rellenar(100,'bMax');
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{$('bMin').classList.remove('on');$('bMax').classList.remove('on');calc();}));
 calc();
 
-const VERSION='1.2';$('ver').textContent=VERSION;
+const VERSION='1.3';$('ver').textContent=VERSION;
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
   if(m&&m[1]!==VERSION){$('updt').textContent='Versión '+m[1]+' disponible';$('upd').hidden=false}}catch(e){}}
 $('updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
@@ -285,5 +285,17 @@ if('serviceWorker' in navigator){
 })();
 </script>
 <!-- /instalar-app -->
+<script>
+/* auto-actualizar */
+(function(){
+  var inter=false, et=null, busy=false;
+  ['pointerdown','keydown','input','touchstart'].forEach(function(e){addEventListener(e,function(){inter=true},true)});
+  function get(){return fetch('sw.js',{method:'HEAD',cache:'no-store'}).then(function(r){return r.headers.get('etag')||r.headers.get('last-modified')}).catch(function(){return null})}
+  function chk(){ if(busy)return; busy=true; get().then(function(v){busy=false; if(!v)return; if(et===null){et=v;return} if(v!==et&&!inter){location.reload()}})}
+  get().then(function(v){ if(et===null) et=v; });
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden){ inter=false; chk(); } });
+  addEventListener('pageshow',chk);
+})();
+</script>
 </body>
 </html>
