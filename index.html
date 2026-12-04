@@ -114,7 +114,7 @@
   <section class="card" id="c_agilidad">
     <div class="head"><span class="title">4. Agilidad-velocidad</span><span class="pts" id="p_agilidad">0 pts</span></div>
     <input id="agilidad" type="text" inputmode="decimal" placeholder="Segundos (ej. 13,4)">
-    <div class="note" id="n_agilidad" hidden>Prueba solo para aspirantes de hasta 45 años.</div>
+    <div class="note" id="n_agilidad" hidden>Prueba solo para aspirantes menores de 45 años.</div>
   </section>
 </main>
 
@@ -161,7 +161,7 @@ function calc(){
   const sexo=$('sexo').value;
   const edad=Math.max(17, num($('edad').value)||17);
   const g=grupo(edad);
-  const conAgilidad = edad<=45;
+  const conAgilidad = edad<45;
   const res={};
 
   // 1. Flexo
@@ -182,7 +182,7 @@ function calc(){
   rt.hidden = tc<=0;
   if(tc>0) rt.innerHTML='Ritmo: <b>'+fmtMS(Math.round(tc/2))+'</b> /km';
 
-  // 4. Agilidad (solo hasta 45 años)
+  // 4. Agilidad (solo menores de 45 años)
   $('c_agilidad').classList.toggle('off',!conAgilidad);
   $('agilidad').disabled=!conAgilidad;
   $('n_agilidad').hidden=conAgilidad;
@@ -225,7 +225,7 @@ function rellenar(obj, boton){
   $('flexo').value=f??'';
   $('plancha_m').value=pl==null?'':Math.floor(pl/60); $('plancha_s').value=pl==null?'':pl%60;
   $('carrera_m').value=ca==null?'':Math.floor(ca/60); $('carrera_s').value=ca==null?'':ca%60;
-  if(edad<=45){
+  if(edad<45){
     const ag=marcaMenos(TABLAS.agilidad,col('agilidad',g,sexo),obj);
     $('agilidad').value=ag==null?'':fmtDec(ag);
   } else $('agilidad').value='';
@@ -238,7 +238,7 @@ $('bMax').onclick=()=>rellenar(100,'bMax');
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{$('bMin').classList.remove('on');$('bMax').classList.remove('on');calc();}));
 calc();
 
-const VERSION='1.5';$('ver').textContent=VERSION;
+const VERSION='1.6';$('ver').textContent=VERSION;
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
   if(m&&m[1]!==VERSION){$('updt').textContent='Versión '+m[1]+' disponible';$('upd').hidden=false}}catch(e){}}
 $('updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
@@ -299,7 +299,7 @@ if('serviceWorker' in navigator){
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-03b',items:['Al abrir la web sale un aviso de cómo instalar la app, hasta que la instales.']};
+  var NOV={id:'2026-12-04',items:['Corregido: desde los 45 años ya no se pide el circuito de agilidad.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
