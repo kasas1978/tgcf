@@ -116,6 +116,7 @@
     <input id="agilidad" type="text" inputmode="decimal" placeholder="Segundos (ej. 13,4)">
     <div class="note" id="n_agilidad" hidden>Prueba solo para aspirantes menores de 45 años.</div>
   </section>
+<p id="vis" class="note" hidden style="text-align:center;opacity:.85"></p>
 </main>
 
 <footer>
@@ -238,7 +239,7 @@ $('bMax').onclick=()=>rellenar(100,'bMax');
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{$('bMin').classList.remove('on');$('bMax').classList.remove('on');calc();}));
 calc();
 
-const VERSION='1.6';$('ver').textContent=VERSION;
+const VERSION='1.7';$('ver').textContent=VERSION;
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
   if(m&&m[1]!==VERSION){$('updt').textContent='Versión '+m[1]+' disponible';$('upd').hidden=false}}catch(e){}}
 $('updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
@@ -299,7 +300,7 @@ if('serviceWorker' in navigator){
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-04',items:['Corregido: desde los 45 años ya no se pide el circuito de agilidad.']};
+  var NOV={id:'2026-12-09',items:['Al final de la página se ven, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada. Las visitas se cuentan de forma anónima, sin datos personales.','Corregido: desde los 45 años ya no se pide el circuito de agilidad.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
@@ -312,6 +313,41 @@ if('serviceWorker' in navigator){
     o.querySelector('button').onclick=function(){try{localStorage.setItem(key,NOV.id)}catch(e){} o.remove()};
     document.body.appendChild(o);
   },700);
+})();
+</script>
+<script>
+// Contadores GoatCounter: visitas e instalaciones (no cuenta los dispositivos con noContar) y números visibles al pie
+(function(){
+  var K='noContar',ls=window.localStorage,off=function(){try{return ls.getItem(K)==='1'}catch(e){return false}};
+  function poner(v){try{v?ls.setItem(K,'1'):ls.removeItem(K)}catch(e){}}
+  function aviso(t){var d=document.createElement('div');d.setAttribute('role','status');d.textContent=t;
+    d.style.cssText='position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:10002;max-width:90%;background:#1f2937;color:#fff;border:2px solid #f97316;border-radius:12px;padding:10px 14px;font:700 14px system-ui,sans-serif;text-align:center';
+    document.body.appendChild(d);setTimeout(function(){d.remove()},3500)}
+  var q=location.search;
+  if(/[?&]yo=no\b/.test(q)){poner(false);aviso('Este dispositivo vuelve a contar en las estadísticas.')}
+  else if(/[?&]yo\b/.test(q)){poner(true);aviso('Este dispositivo ya no cuenta en las estadísticas.')}
+  var p=document.getElementById('vis'),n=0,t;
+  [document.getElementById('ver'),p].forEach(function(v){if(!v)return;v.addEventListener('click',function(){
+    clearTimeout(t);t=setTimeout(function(){n=0},1500);
+    if(++n>=5){n=0;var x=!off();poner(x);aviso(x?'Este dispositivo ya no cuenta en las estadísticas.':'Este dispositivo vuelve a contar en las estadísticas.')}
+  })});
+  // Números visibles (leer el contador no suma visitas); sin conexión se enseñan los últimos guardados
+  if(p){
+    var D={v:'',i:''},B='https://kasas1978.goatcounter.com/counter/';
+    try{D.v=ls.getItem('gcVisitas')||'';D.i=ls.getItem('gcInst')||''}catch(e){}
+    var pinta=function(){var a=[];if(D.v)a.push('👁 '+D.v+' visitas');if(D.i)a.push('📲 '+D.i+' instalaciones');p.textContent=a.join(' · ');p.hidden=!a.length};
+    var pide=function(ruta,k,clave){fetch(B+ruta+'.json').then(function(r){return r.json()}).then(function(j){
+      if(!j||!j.count)return;D[k]=j.count;try{ls.setItem(clave,j.count)}catch(e){}pinta()}).catch(function(){})};
+    pinta();pide('%2Ftgcf','v','gcVisitas');pide('instalacion-tgcf','i','gcInst');
+  }
+  if(off())return;
+  // Visita en cada apertura
+  new Image().src='https://kasas1978.goatcounter.com/count?p=%2Ftgcf&t=TGCF&rnd='+Date.now();
+  // Una sola vez por dispositivo, al abrir la app instalada (si falla, se reintenta en la siguiente apertura)
+  try{if((matchMedia('(display-mode: standalone)').matches||navigator.standalone)&&!ls.getItem('gcInstalada')){
+    var g=new Image();g.onload=function(){try{ls.setItem('gcInstalada','1')}catch(x){}};
+    g.src='https://kasas1978.goatcounter.com/count?p=instalacion-tgcf&t=Instalaci%C3%B3n%20TGCF&e=true&rnd='+Date.now();
+  }}catch(x){}
 })();
 </script>
 </body>
