@@ -3,7 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TGCF</title>
+<title>Calculadora TGCF · Puntuación de las pruebas físicas</title>
+<meta name="description" content="Calculadora no oficial de la puntuación de las pruebas físicas (TGCF) por sexo y edad: flexo-extensiones, plancha, 2.000 m y agilidad.">
+<link rel="canonical" href="https://tgcf.appsfas.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apps FAS (no oficial)">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://tgcf.appsfas.com/">
+<meta property="og:title" content="Calculadora TGCF: puntuación de las pruebas físicas">
+<meta property="og:description" content="Calcula tu puntuación en flexo-extensiones, plancha, 2.000 m y agilidad según tu sexo y edad (no oficial).">
+<meta property="og:image" content="https://tgcf.appsfas.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calculadora TGCF">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Calculadora TGCF: puntuación de las pruebas físicas">
+<meta name="twitter:description" content="Calcula tu puntuación en flexo-extensiones, plancha, 2.000 m y agilidad según tu sexo y edad (no oficial).">
+<meta name="twitter:image" content="https://tgcf.appsfas.com/og.jpg">
+
 <meta name="theme-color" content="#7e22ce">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -64,6 +81,7 @@
     padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
   #upd[hidden]{display:none}
   #upd button{background:#fff;color:#7e22ce;border:0;border-radius:8px;padding:8px 14px;min-height:40px;font-weight:900;font-family:inherit}
+.xapp a{display:block;min-height:44px;padding:10px 12px;margin-top:8px;border-radius:10px;background:var(--input);border:1px solid #4b5563;color:var(--text);text-decoration:none}.xapp a b{display:block}.xapp a small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}.xapp button{min-height:44px;padding:0 16px;border-radius:10px;background:var(--orange);color:#1b1330;border:0;font:inherit;font-weight:800;cursor:pointer}.xapp p{margin:6px 0 10px}
 </style>
 </head>
 <body>
@@ -116,6 +134,7 @@
     <input id="agilidad" type="text" inputmode="decimal" placeholder="Segundos (ej. 13,4)">
     <div class="note" id="n_agilidad" hidden>Prueba solo para aspirantes menores de 45 años.</div>
   </section>
+<div class="card xapp"><span class="title">📲 Comparte la app</span><p class="note">Si te ha servido, mándasela a un compañero.</p><button type="button" data-share data-title="Calculadora TGCF" data-text="Calculadora TGCF: puntuación de las pruebas físicas por sexo y edad. App no oficial." data-url="https://tgcf.appsfas.com/">↗ Compartir app</button><span class="title" style="margin-top:16px">Más apps para militares</span><a href="https://baremo.appsfas.com/"><b>📊 Baremo permanencia</b><small>Calcula tu puntuación del baremo de permanencia</small></a><a href="https://fisicas.appsfas.com/"><b>⏱️ Pruebas de permanencia</b><small>Calculadora de las pruebas físicas de permanencia</small></a><a href="https://residencias.appsfas.com/"><b>🏖️ Residencias FAS</b><small>Precios, fechas y mapa de las residencias militares</small></a><a href="https://appsfas.com/"><b>📱 Todas las apps</b><small>appsfas.com</small></a></div>
 <p id="vis" class="note" hidden style="text-align:center;opacity:.85"></p>
 </main>
 
@@ -239,7 +258,7 @@ $('bMax').onclick=()=>rellenar(100,'bMax');
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{$('bMin').classList.remove('on');$('bMax').classList.remove('on');calc();}));
 calc();
 
-const VERSION='1.7';$('ver').textContent=VERSION;
+const VERSION='1.8';$('ver').textContent=VERSION;
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
   if(m&&m[1]!==VERSION){$('updt').textContent='Versión '+m[1]+' disponible';$('upd').hidden=false}}catch(e){}}
 $('updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
@@ -300,7 +319,7 @@ if('serviceWorker' in navigator){
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-09',items:['Al final de la página se ven, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada. Las visitas se cuentan de forma anónima, sin datos personales.','Corregido: desde los 45 años ya no se pide el circuito de agilidad.']};
+  var NOV={id:'2026-12-08-v8',items:['Nuevo botón «Compartir app» y enlaces a las otras apps para militares, al final de la página.','Al final de la página se ven, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada. Las visitas se cuentan de forma anónima, sin datos personales.','Corregido: desde los 45 años ya no se pide el circuito de agilidad.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
@@ -349,6 +368,14 @@ if('serviceWorker' in navigator){
     g.src='https://kasas1978.goatcounter.com/count?p=instalacion-tgcf&t=Instalaci%C3%B3n%20TGCF&e=true&rnd='+Date.now();
   }}catch(x){}
 })();
+</script>
+<script>
+/* Compartir app: menú nativo del móvil; si no existe, copia el enlace */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-share]');if(!b)return;
+  var u=b.getAttribute('data-url'),t=b.getAttribute('data-text'),n=b.getAttribute('data-title');
+  if(navigator.share){navigator.share({title:n,text:t,url:u}).catch(function(){});return}
+  var ok=function(){if(window.toast)window.toast('Enlace copiado. Ya puedes pegarlo donde quieras.','success',0,alert);else alert('Enlace copiado: '+u)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){prompt('Copia el enlace:',u)})}else prompt('Copia el enlace:',u)});
 </script>
 </body>
 </html>
