@@ -135,7 +135,7 @@
     <div class="note" id="n_agilidad" hidden>Prueba solo para aspirantes menores de 45 años.</div>
   </section>
 <div class="card xapp"><span class="title">📲 Comparte la app</span><p class="note">Si te ha servido, mándasela a un compañero.</p><button type="button" data-share data-title="Calculadora TGCF" data-text="Calculadora TGCF: puntuación de las pruebas físicas por sexo y edad. App no oficial." data-url="https://tgcf.appsfas.com/">↗ Compartir app</button><span class="title" style="margin-top:16px">Más apps para militares</span><a href="https://baremo.appsfas.com/"><b>📊 Baremo permanencia</b><small>Calcula tu puntuación del baremo de permanencia</small></a><a href="https://fisicas.appsfas.com/"><b>⏱️ Pruebas de permanencia</b><small>Calculadora de las pruebas físicas de permanencia</small></a><a href="https://residencias.appsfas.com/"><b>🏖️ Residencias FAS</b><small>Precios, fechas y mapa de las residencias militares</small></a><a href="https://appsfas.com/"><b>📱 Todas las apps</b><small>appsfas.com</small></a></div>
-<p id="vis" class="note" hidden style="text-align:center;opacity:.85"></p>
+<p id="vis" class="note" hidden style="text-align:center;opacity:.85"></p><span class="yj" aria-hidden="true" style="display:block;text-align:center;font-size:9px;opacity:.25;letter-spacing:.06em;margin:2px 0 8px;user-select:none">yorch</span>
 </main>
 
 <footer>
@@ -258,7 +258,7 @@ $('bMax').onclick=()=>rellenar(100,'bMax');
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{$('bMin').classList.remove('on');$('bMax').classList.remove('on');calc();}));
 calc();
 
-const VERSION='1.8';$('ver').textContent=VERSION;
+const VERSION='1.9';$('ver').textContent=VERSION;
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
   if(m&&m[1]!==VERSION){$('updt').textContent='Versión '+m[1]+' disponible';$('upd').hidden=false}}catch(e){}}
 $('updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
