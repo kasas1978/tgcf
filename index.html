@@ -261,7 +261,7 @@ $('bMax').onclick=()=>rellenar(100,'bMax');
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{$('bMin').classList.remove('on');$('bMax').classList.remove('on');calc();}));
 calc();
 
-const VERSION='1.13';$('ver').textContent=VERSION;
+const VERSION='1.14';$('ver').textContent=VERSION;
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
   if(m&&m[1]!==VERSION){$('updt').textContent='Versión '+m[1]+' disponible';$('upd').hidden=false}}catch(e){}}
 $('updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
@@ -358,7 +358,7 @@ if('serviceWorker' in navigator){
     var D={v:'',i:''},B='https://kasas1978.goatcounter.com/counter/';
     try{D.v=ls.getItem('gcVisitas')||'';D.i=ls.getItem('gcInst')||''}catch(e){}
     var pinta=function(){var a=[];if(D.v)a.push('👁 '+D.v+' visitas');if(D.i)a.push('📲 '+D.i+' instalaciones');p.textContent=a.join(' · ');p.hidden=!a.length};
-    var pide=function(ruta,k,clave){fetch(B+ruta+'.json').then(function(r){return r.json()}).then(function(j){
+    var pide=function(ruta,k,clave){fetch(B+ruta+'.json?start=2020-01-01&end='+new Date(Date.now()+864e5).toISOString().slice(0,10)).then(function(r){return r.json()}).then(function(j){
       if(!j||!j.count)return;D[k]=j.count;try{ls.setItem(clave,j.count)}catch(e){}pinta()}).catch(function(){})};
     pinta();pide('%2Ftgcf','v','gcVisitas');pide('instalacion-tgcf','i','gcInst');
   }
