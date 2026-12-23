@@ -31,7 +31,7 @@
 <style>
   :root{
     --bg:#111827; --card:#1f2937; --input:#2d3748; --orange:#f97316;
-    --purple:#a78bfa; --text:#f9fafb; --muted:#6b7280; --red:#ef4444; --green:#22c55e;
+    --purple:#a78bfa; --text:#f9fafb; --muted:#9ca3af; --red:#dc2626; --green:#22c55e;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--text);
@@ -48,9 +48,9 @@
     letter-spacing:.04em;font-size:.95rem;margin:0 0 10px}
   .head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
   .head .title{margin:0}
-  .pts{background:var(--orange);color:#fff;font-weight:900;border-radius:8px;padding:5px 12px;
+  .pts{background:var(--orange);color:#1b1330;font-weight:900;border-radius:8px;padding:5px 12px;
     white-space:nowrap;font-size:1.05rem}
-  .pts.fail{background:var(--red)}
+  .pts.fail{background:var(--red);color:#fff}
   select,input{width:100%;background:var(--input);color:var(--text);border:0;border-radius:10px;
     font-size:1.35rem;padding:14px 16px;font-family:inherit;outline:none;text-align:center;
     -moz-appearance:textfield;appearance:none}
@@ -65,7 +65,7 @@
   .btns{display:flex;gap:14px;margin-top:18px}
   .btns button{flex:1;border-radius:10px;padding:13px 6px;font-size:1.05rem;font-weight:800;
     font-family:inherit;cursor:pointer;background:var(--input);color:var(--text);border:1px solid #4b5563}
-  .btns button:active,.btns button.on{background:var(--orange);border-color:var(--orange)}
+  .btns button:active,.btns button.on{background:var(--orange);border-color:var(--orange);color:#1b1330}
   .ritmo{margin-top:12px;text-align:center;color:var(--purple);font-weight:800;font-size:1rem}
   .ritmo b{color:var(--orange);font-size:1.3rem}
   .note{font-size:.85rem;color:#9ca3af;margin-top:10px}
@@ -77,15 +77,37 @@
   .nota{color:var(--purple);margin-top:2px;font-size:1.05rem}
   .nota b{color:var(--orange)}
   .apto{margin-top:4px;font-weight:800;font-size:.95rem}
-  #upd{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--orange);color:#fff;font-weight:800;
+  #upd{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--orange);color:#1b1330;font-weight:800;
     padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
   #upd[hidden]{display:none}
-  #upd button{background:#fff;color:#7e22ce;border:0;border-radius:8px;padding:8px 14px;min-height:40px;font-weight:900;font-family:inherit}
+  #upd button{background:#fff;color:#7e22ce;border:0;border-radius:8px;padding:8px 14px;min-height:44px;font-weight:900;font-family:inherit}
 .xapp a{display:block;min-height:44px;padding:10px 12px;margin-top:8px;border-radius:10px;background:var(--input);border:1px solid #4b5563;color:var(--text);text-decoration:none}.xapp a b{display:block}.xapp a small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}.xapp button{min-height:44px;padding:0 16px;border-radius:10px;background:var(--orange);color:#1b1330;border:0;font:inherit;font-weight:800;cursor:pointer}.xapp p{margin:6px 0 10px}
+  h2.title{line-height:1.3}
+  .tabs{display:flex;gap:6px;max-width:520px;margin:0 auto;padding:4px 12px 0}
+  .tabs button{flex:1;min-width:0;min-height:56px;padding:6px 2px;border-radius:10px;border:1px solid #4b5563;background:var(--input);color:var(--text);font:800 .82rem/1.25 inherit;font-family:inherit;cursor:pointer}
+  .tabs button span{display:block;font-size:1.15rem}
+  .tabs button[aria-current]{background:var(--orange);border-color:var(--orange);color:#1b1330}
+  body:not([data-v=calc]) footer{display:none}body:not([data-v=calc]) main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+  .vista[hidden]{display:none}
+  .pxp p,.pxp li{line-height:1.5}.pxp>p{margin:0 0 10px}.pxp ul{margin:8px 0;padding-left:20px}.pxp li{margin:6px 0}
+  .pxp>p.note{margin-top:14px}
+  .pxp img{display:block;width:100%;height:auto;background:#fff;border-radius:10px;margin:0 0 12px}
+  .pxp details{border-top:1px solid #374151}.pxp summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:700;line-height:1.45}
+  .pxp .vl{margin:0}.pxp .vl a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+  .card a:not(.xapp a){color:#fb923c}
+  .abre{display:block;width:100%;min-height:48px;margin-top:12px;border:0;border-radius:10px;background:var(--orange);color:#1b1330;font:inherit;font-weight:900;cursor:pointer}
+  .chk{display:flex;align-items:center;gap:12px;min-height:48px;margin:14px 0 0;color:var(--text);text-transform:none;letter-spacing:0;font-weight:700;font-size:1rem}
+  .chk input{width:24px;height:24px;flex:none;appearance:auto;accent-color:var(--orange);padding:0}
+  #mProc{font-size:1.05rem;padding-right:44px;text-overflow:ellipsis}
+  #mOut table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:6px;font-variant-numeric:tabular-nums}
+  #mOut th,#mOut td{border-top:1px solid #374151;padding:10px 3px;text-align:center;vertical-align:middle}
+  #mOut thead th{border:0;color:var(--purple);font-size:.76rem;vertical-align:bottom}#mOut th:first-child{text-align:left;padding-left:0}#mOut td{font-weight:700}#mOut td:nth-child(n+4){padding-left:1px;padding-right:1px}
+  @media (max-width:350px){#mOut{padding-left:12px;padding-right:10px}#mOut table{font-size:.75rem;letter-spacing:-.02em}#mOut thead th{font-size:.66rem;letter-spacing:-.02em}#mOut th,#mOut td{padding:10px 1px}}
+  select:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 </style>
 <style>.tgx{display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:calc(100% - 24px);max-width:520px;min-height:52px;margin:12px auto;padding:10px 18px;border-radius:999px;background:linear-gradient(90deg,#2AABEE,#1C86C6);color:#fff!important;font:800 1.02rem/1.2 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;text-align:center;box-shadow:0 4px 14px rgba(34,158,217,.5);-webkit-tap-highlight-color:transparent}.tgx svg{width:26px;height:26px;flex:none}.tgx:active{transform:scale(.98)}.tgx:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #1C86C6}@media (prefers-reduced-motion:reduce){.tgx{transition:none}}</style>
 </head>
-<body>
+<body data-v="calc">
 <div id="upd" hidden role="status"><span id="updt">Hay una versión nueva</span><button id="updb" type="button">Actualizar</button></div>
 <header>
   <h1>TGCF</h1>
@@ -93,14 +115,16 @@
 </header>
 <a class="tgx" href="https://t.me/+3g32uR4gTRBhN2U0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21.9 3.6 2.7 11c-1.3.5-1.3 1.2-.2 1.5l4.9 1.5 1.9 5.8c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.7-.8L23 5c.3-1.2-.4-1.7-1.1-1.4zM8.5 13.6l9.8-6.2c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.3-1.9-4.6z"/></svg><span>Únete al grupo de Telegram</span></a>
 
+<nav class="tabs" aria-label="Apartados"><button type="button" data-ir="calc" aria-current="page"><span aria-hidden="true">🧮</span>Calcular</button><button type="button" data-ir="mar"><span aria-hidden="true">🎯</span>Marcas</button><button type="button" data-ir="pru"><span aria-hidden="true">🏃</span>Pruebas</button><button type="button" data-ir="ley"><span aria-hidden="true">📖</span>Norma</button></nav>
 <main>
+<div class="vista" id="v-calc">
   <section class="card">
-    <label for="sexo">Sexo aspirante</label>
+    <label for="sexo">Sexo</label>
     <select id="sexo" class="field">
-      <option value="M">Hombre (H)</option>
-      <option value="F">Mujer (M)</option>
+      <option value="M">Hombre</option>
+      <option value="F">Mujer</option>
     </select>
-    <label for="edad">Edad exacta</label>
+    <label for="edad">Edad (años cumplidos)</label>
     <input id="edad" type="number" inputmode="numeric" min="17" max="99" value="25">
     <div class="btns">
       <button id="bMin" type="button">MÍNIMOS</button>
@@ -110,33 +134,71 @@
 
   <section class="card">
     <div class="head"><span class="title">1. Flexo-extensiones</span><span class="pts" id="p_flexo">0 pts</span></div>
-    <input id="flexo" type="number" inputmode="numeric" min="0" placeholder="0">
+    <input id="flexo" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Flexo-extensiones, repeticiones"><div class="note">Repeticiones correctas en 2 minutos como máximo.</div>
   </section>
 
   <section class="card">
     <div class="head"><span class="title">2. Plancha isométrica</span><span class="pts" id="p_plancha">0 pts</span></div>
     <div class="time">
-      <input id="plancha_m" type="number" inputmode="numeric" min="0" placeholder="Min">
+      <input id="plancha_m" aria-label="Plancha, minutos" type="number" inputmode="numeric" min="0" placeholder="Min">
       <span>:</span>
-      <input id="plancha_s" type="number" inputmode="numeric" min="0" max="59" placeholder="Seg">
+      <input id="plancha_s" aria-label="Plancha, segundos" type="number" inputmode="numeric" min="0" max="59" placeholder="Seg">
     </div>
   </section>
 
+  <section class="card" id="c_agilidad">
+    <div class="head"><span class="title">3. Agilidad-velocidad</span><span class="pts" id="p_agilidad">0 pts</span></div>
+    <input id="agilidad" aria-label="Agilidad-velocidad, segundos" type="text" inputmode="decimal" placeholder="Segundos (ej. 13,4)">
+    <div class="note" id="n_agilidad" hidden>La norma solo la pide con menos de 45 años.</div>
+    <div class="note">Cuenta la décima inferior, sin centésimas: 13,48 es 13,4.</div>
+  </section>
   <section class="card">
-    <div class="head"><span class="title">3. Resistencia 2.000m</span><span class="pts" id="p_carrera">0 pts</span></div>
+    <div class="head"><span class="title">4. Resistencia 2.000m</span><span class="pts" id="p_carrera">0 pts</span></div>
     <div class="time">
-      <input id="carrera_m" type="number" inputmode="numeric" min="0" placeholder="Min">
+      <input id="carrera_m" aria-label="2.000 metros, minutos" type="number" inputmode="numeric" min="0" placeholder="Min">
       <span>:</span>
-      <input id="carrera_s" type="number" inputmode="numeric" min="0" max="59" placeholder="Seg">
+      <input id="carrera_s" aria-label="2.000 metros, segundos" type="number" inputmode="numeric" min="0" max="59" placeholder="Seg">
     </div>
     <div class="ritmo" id="ritmo" hidden></div>
   </section>
 
-  <section class="card" id="c_agilidad">
-    <div class="head"><span class="title">4. Agilidad-velocidad</span><span class="pts" id="p_agilidad">0 pts</span></div>
-    <input id="agilidad" type="text" inputmode="decimal" placeholder="Segundos (ej. 13,4)">
-    <div class="note" id="n_agilidad" hidden>Prueba solo para aspirantes menores de 45 años.</div>
+  <section class="card pxp">
+    <h2 class="title">Qué significa el resultado</h2>
+    <ul><li>Para ser <b>apto</b> hacen falta <b>20 puntos en cada prueba</b> (<a href="#" data-ley="o15/a12">artículo 12</a>). Una prueba no compensa a otra.</li>
+    <li>Son las tablas del test periódico de la <a href="#" data-ley="o15/t1">Orden DEF/15/2026</a>. Se aplican desde el <b>1 de enero de 2027</b>.</li>
+    <li>Para el ingreso y los cursos no cuentan los puntos, sino unas marcas mínimas. Están en <a href="#" data-ir="mar">Marcas</a>.</li>
+    <li>Algunos destinos pueden exigir más puntos u otras pruebas (<a href="#" data-ley="o15/a16">artículo 16</a>).</li>
+    <li>La nota sobre 10 es una orientación de esta app: la norma no la menciona.</li></ul>
+    <details><summary>Dudas de las tablas del BOE</summary><ul><li><b>2.000 metros.</b> Después de 15:14, el BOE escribe 16:22, 16:30, 16:38, 16:46 y 16:54, y luego 16:02. Parece una errata: la app usa 15:22 a 15:54, que es lo que encaja en la tabla. Solo afecta a tiempos de más de 15:14.</li>
+    <li><b>Agilidad, mujeres de 41 a 44 años.</b> La tabla da 100 puntos a 13,8 segundos, pero 98 a 13,6 y 96 a 13,7, que son tiempos mejores. La app respeta lo publicado.</li>
+    <li><b>Marcas intermedias.</b> Si tu tiempo cae entre dos filas de la tabla, la app te da los puntos de la marca que sí has alcanzado.</li></ul><p class="vl"><a href="#" data-ley="o15/t3">📖 Ver la tabla del BOE</a></p></details>
   </section>
+</div>
+<div class="vista" id="v-mar" hidden>
+  <section class="card">
+    <h2 class="title">Marcas para entrar y para cada curso</h2>
+    <p class="note" style="margin:0 0 14px">Salen del <a href="#" data-ley="o15/p1">Anexo III</a> de la Orden DEF/15/2026.</p>
+    <label for="mProc">Proceso</label>
+    <select id="mProc" class="field"></select>
+    <label for="mSexo">Sexo</label>
+    <select id="mSexo" class="field"><option value="M">Hombre</option><option value="F">Mujer</option></select>
+    <label class="chk" id="mEdadL"><input id="m45" type="checkbox"><span>Es por promoción interna o cambio de cuerpo y tengo más de 45 años</span></label>
+  </section>
+  <section class="card" id="mOut" aria-live="polite"></section>
+</div>
+<div class="vista" id="v-pru" hidden>
+<section class="card pxp"><h2 class="title">Antes de empezar</h2><p>Así se hace cada prueba según el <a href="#" data-ley="o15/x1">Anexo I</a> de la Orden DEF/15/2026. Se hacen <b>en este orden</b>: flexo-extensiones, plancha, circuito de agilidad y 2.000 metros.</p><ul><li>Las cuatro son las mismas para el test periódico, para el ingreso, durante la formación y para salir de la academia.</li><li>Oficiales y suboficiales tienen además una prueba de natación en el ingreso y la formación.</li><li>El circuito de agilidad solo se exige en el test periódico con <b>menos de 45 años</b> (<a href="#" data-ley="o15/a10">artículo 10.1</a>).</li></ul></section>
+<section class="card pxp"><h2 class="title">1. Flexo-extensiones de brazos</h2><img src="img/flexiones.png" alt="Posición inicial en «Tierra», con los brazos extendidos, y posición final, con los brazos flexionados" loading="lazy" width="1000" height="378"><p>Mide la fuerza-resistencia del tren superior: cuántas flexiones correctas haces en <b>2 minutos como máximo</b>.</p><details><summary>Cómo se hace</summary><ul><li>Empiezas en posición «tierra»: brazos extendidos y perpendiculares al suelo, manos debajo de los hombros, en la posición más cómoda.</li><li>Bajas hasta tocar <b>con la barbilla</b> una almohadilla de <b>10 cm</b> de grosor y vuelves a la posición de partida. Eso cuenta como una.</li><li>Hombros, espalda, glúteos y piernas van siempre rectos y alineados, de la cabeza a los talones. Las piernas, juntas.</li><li>Los dos brazos bajan y suben a la vez. Al subir, la extensión tiene que ser <b>completa</b>.</li></ul><p class="vl"><a href="#" data-ley="o15/x1">📖 Ver el texto literal</a></p></details><details><summary>Qué no vale</summary><ul><li>Tocar el suelo con algo que no sean los pies y las manos (la barbilla toca la almohadilla).</li><li>Las repeticiones incorrectas no se cuentan. El evaluador dice en voz alta las que valen y, cuando ve un fallo, dice la causa.</li></ul><p class="vl"><a href="#" data-ley="o15/x1">📖 Ver el texto literal</a></p></details><details><summary>Descansos, final e intentos</summary><ul><li>Puedes descansar <b>una vez</b>, en posición «tierra». El evaluador lo señala con la voz «descanso».</li><li>Termina cuando abandonas, a la <b>segunda parada</b> o al acabar el tiempo, con la voz «¡Alto!».</li><li>Se apuntan todas las repeticiones correctas.</li><li>Tienes <b>dos intentos</b>, con tiempo suficiente entre ellos para recuperarte.</li></ul><p class="vl"><a href="#" data-ley="o15/x1">📖 Ver el texto literal</a></p></details><details><summary>Material</summary><ul><li>Almohadilla impermeable de 10 cm de alto, 10 cm de ancho y 30 cm de largo.</li><li>Colchoneta rígida o superficie que no resbale.</li><li>Medios técnicos para controlar la prueba.</li></ul><p class="vl"><a href="#" data-ley="o15/x1">📖 Ver el texto literal</a></p></details></section>
+<section class="card pxp"><h2 class="title">2. Plancha isométrica</h2><img src="img/plancha.png" alt="Posición de plancha, con los antebrazos y las puntas de los pies apoyados y el cuerpo recto" loading="lazy" width="770" height="410"><p>Mide la resistencia de los abdominales y de los músculos que estabilizan el tronco: cuánto tiempo aguantas en la posición correcta.</p><details><summary>Cómo se hace</summary><ul><li>Antebrazos y puntas de los pies apoyados en el suelo o la colchoneta. Los <b>codos, justo debajo de los hombros</b>.</li><li>Cabeza, espalda, glúteos y piernas, rectos y alineados toda la prueba.</li><li>Piernas extendidas y juntas. Brazos y hombros firmes, sin balanceo.</li><li>Aguantas todo lo que puedas sin perder la alineación ni cambiar los apoyos.</li></ul><p class="vl"><a href="#" data-ley="o15/x2">📖 Ver el texto literal</a></p></details><details><summary>Qué no vale</summary><ul><li>Levantar demasiado la cadera o dejarla caer.</li><li>Apoyar rodillas, muslos, caderas, glúteos o abdomen.</li><li>Separar los pies o cambiar su posición inicial.</li><li>Cambiar la postura de los antebrazos o de las manos.</li></ul><p class="vl"><a href="#" data-ley="o15/x2">📖 Ver el texto literal</a></p></details><details><summary>Avisos, final e intentos</summary><ul><li>Si rompes la alineación, <b>la primera vez es una advertencia; a la segunda se acaba la prueba</b>.</li><li>El evaluador dice los fallos en voz alta y termina con «¡Alto!».</li><li>Cuentan los segundos o minutos en posición correcta.</li><li>Tienes <b>dos intentos</b>, con tiempo suficiente entre ellos para recuperarte.</li></ul><p class="vl"><a href="#" data-ley="o15/x2">📖 Ver el texto literal</a></p></details><details><summary>Material</summary><ul><li>Medios técnicos para controlar la prueba.</li><li>Colchoneta o esterilla antideslizante.</li></ul><p class="vl"><a href="#" data-ley="o15/x2">📖 Ver el texto literal</a></p></details></section>
+<section class="card pxp"><h2 class="title">3. Circuito de agilidad-velocidad</h2><img src="img/circuito.png" alt="Esquema del circuito: 16 metros entre la salida P1 y el punto P2, con siete conos; eslalon a la ida y línea recta a la vuelta" loading="lazy" width="1000" height="526"><p>Mide los cambios de dirección y de posición con rapidez. Vas en eslalon entre siete conos, recoges una pelota de tenis y vuelves en línea recta.</p><details><summary>El circuito</summary><ul><li>Dos puntos, P1 y P2, separados <b>16 metros</b>. P1 es la salida y la llegada; en P2 hay una pelota de tenis.</li><li>Dos líneas paralelas separadas 2 metros. En una hay conos a <b>2, 6, 10 y 14 m</b>; en la otra, a <b>4, 8 y 12 m</b>. En total, siete.</li><li>Puedes elegir el sentido de salida. Siempre empiezas por el cono más próximo y por fuera.</li><li>Tiene que haber un circuito para ensayar y calentar antes.</li></ul><p class="vl"><a href="#" data-ley="o15/x3">📖 Ver el texto literal</a></p></details><details><summary>Cómo se hace</summary><ul><li>Sales <b>sentado</b>, de espaldas al recorrido, con las manos en las rodillas, en el centro de la línea y sin tocarla.</li><li>Las voces son «PREPARADOS» y «YA», dadas a tu espalda. El tiempo empieza con «YA».</li><li><b>Ida</b>: eslalon alternando los conos de las dos líneas hasta coger la pelota. Los dos pies pasan por fuera de cada cono, nunca por encima.</li><li><b>Vuelta</b>: por el centro, a la máxima velocidad.</li><li>El tiempo se para cuando el <b>pecho</b> pasa la línea de llegada.</li><li>Al acabar tienes que dejar la pelota en su sitio.</li></ul><p class="vl"><a href="#" data-ley="o15/x3">📖 Ver el texto literal</a></p></details><details><summary>Qué obliga a repetir</summary><ul><li>Tirar o mover un cono, que se caiga la pelota, equivocarte de recorrido o cualquier otra causa que distorsione el resultado. Solo en estos casos se anula ese intento y te dejan hacer otro.</li><li>Moverte antes del «YA» es salida falsa. Se permite <b>una</b> en cada intento.</li></ul><p class="vl"><a href="#" data-ley="o15/x3">📖 Ver el texto literal</a></p></details><details><summary>Tiempo e intentos</summary><ul><li>El tiempo se apunta a la <b>décima inferior, quitando las centésimas</b>: 13,48 cuenta como 13,4.</li><li>Tienes <b>dos intentos</b>, con tiempo suficiente entre ellos para recuperarte.</li></ul><p class="vl"><a href="#" data-ley="o15/x3">📖 Ver el texto literal</a></p></details><details><summary>Material</summary><ul><li>Siete conos por circuito, de base cuadrada de entre 20 y 25 cm. Sobre la altura, el BOE dice «entre 25 y 25 cm», que parece una errata.</li><li>Cinta métrica, medios técnicos para el control, tiza blanca y una pelota de tenis.</li><li>Calle o superficie asfaltada de 4 × 40 metros, regular y que no resbale.</li><li>Se recomienda que el juez se ponga alineado con la línea de salida y llegada.</li></ul><p class="vl"><a href="#" data-ley="o15/x3">📖 Ver el texto literal</a></p></details></section>
+<section class="card pxp"><h2 class="title">4. Carrera de 2.000 metros</h2><p>Mide la resistencia y la fuerza-resistencia de las piernas.</p><details><summary>Cómo se hace</summary><ul><li>Sales <b>de pie</b>, con las voces «A SUS PUESTOS» y «YA».</li><li>Termina al pasar por meta. Se apunta el tiempo en minutos y segundos.</li><li>La orden no habla de un segundo intento en esta prueba.</li></ul><p class="vl"><a href="#" data-ley="o15/x4">📖 Ver el texto literal</a></p></details><details><summary>El circuito y el material</summary><ul><li>Casi llano, sin obstáculos, con suelo firme, regular y compacto, de <b>al menos 300 metros</b>.</li><li>Medios técnicos para el control y dorsales.</li></ul><p class="vl"><a href="#" data-ley="o15/x4">📖 Ver el texto literal</a></p></details></section>
+<section class="card pxp"><h2 class="title">Natación: 50 metros (solo oficiales y suboficiales)</h2><p>Se llama «soltura acuática». Es para el <b>ingreso y la formación</b> en las escalas de oficiales y suboficiales (<a href="#" data-ley="o15/a7">artículo 7</a>). No forma parte del test periódico ni de las pruebas de tropa y marinería.</p><details><summary>Cómo se hace</summary><ul><li>50 metros seguidos, en piscina de al menos 25 metros, con <b>cualquier estilo</b>.</li><li>Puedes tirarte desde el bordillo o salir desde dentro del agua, desde la pared.</li><li>En el viraje tienes que tocar la pared o el bordillo.</li><li>Termina cuando tocas con la mano la pared de llegada.</li></ul><p class="vl"><a href="#" data-ley="o15/x5">📖 Ver el texto literal</a></p></details><details><summary>Qué no vale</summary><ul><li>Parar o hacer pausas.</li><li>Agarrarte a la corchera, al bordillo o a cualquier apoyo.</li><li>Apoyarte o impulsarte en el fondo.</li><li>Dejar de flotar o de avanzar: el cuerpo tiene que ir siempre en flotación y en movimiento.</li></ul><p class="vl"><a href="#" data-ley="o15/x5">📖 Ver el texto literal</a></p></details><details><summary>Avisos e intentos</summary><ul><li>Solo hay <b>un intento</b> y se permite <b>una</b> salida nula.</li><li>Por una irregularidad menor hay una única advertencia. A la segunda, o si te paras mucho tiempo, no la superas.</li></ul><p class="vl"><a href="#" data-ley="o15/x5">📖 Ver el texto literal</a></p></details></section>
+</div>
+<div class="vista" id="v-ley" hidden>
+<section class="card pxp"><h2 class="title">Lee las normas enteras</h2><p>Aquí está el texto literal, artículo por artículo, con las tablas del BOE. Puedes buscar dentro y funciona sin conexión.</p><button type="button" class="abre" data-ley="">📖 Abrir el texto de las normas</button><p class="note">No están aquí las instrucciones internas de cada ejército (fechas, tribunales, destinos con más exigencia), la Orden Ministerial 54/2014, que regulaba el test anterior y se publicó solo en el Boletín de Defensa, ni las convocatorias. Pregunta en tu unidad por la instrucción que te toque.</p></section>
+<section class="card pxp"><h2 class="title">Lo que más te afecta</h2><details><summary>¿Desde cuándo valen estas tablas?</summary><ul><li>Para el <b>test periódico</b>: desde el <b>1 de enero de 2027</b>.</li><li>Para el <b>ingreso</b> y para quien empieza ahora un plan de estudios: la orden está en vigor desde el 22 de enero de 2026 (<a href="#" data-ley="o15/df2">disposición final segunda</a>).</li><li>Si tu plan de estudios empezó <b>antes de que se publicara</b> (21 de enero de 2026), sigues con las pruebas y marcas de la <a href="#" data-ley="o1078/an">Orden DEF/1078/2012</a> hasta que salgas de la academia (<a href="#" data-ley="o15/dt1">transitoria primera</a>).</li></ul><p class="vl"><a href="#" data-ley="o15/dt2">📖 Ver el texto literal</a></p></details><details><summary>¿Qué necesito para ser apto?</summary><ul><li><b>20 puntos en cada prueba</b>, con la tabla de tu sexo y tu edad. No se compensa una prueba con otra.</li><li>La plancha tiene la misma tabla para hombres y mujeres.</li><li>Si estás en un destino con exigencias especiales, te pueden pedir más puntos o pruebas añadidas (<a href="#" data-ley="o15/a16">artículo 16</a>).</li><li>La orden no habla de una nota sobre 10. La que sale en la calculadora es solo una orientación.</li></ul><p class="vl"><a href="#" data-ley="o15/a12">📖 Ver el texto literal</a></p></details><details><summary>¿Cada cuánto tengo que pasarlo?</summary><ul><li><b>Militares de carrera</b>: cada dos años como máximo.</li><li><b>Complemento</b>: cada dos años como máximo y, siempre, antes de firmar un nuevo compromiso.</li><li><b>Tropa y marinería temporal</b>: cada dos años como máximo y, siempre, antes de firmar un nuevo compromiso o de acceder a permanente.</li><li>En los dos últimos casos, el resultado tiene la validez que fije tu ejército, <b>nunca más de doce meses</b>.</li><li>Para algunos destinos y cursos puede ser cada año.</li></ul><p class="vl"><a href="#" data-ley="o15/a10">📖 Ver el texto literal</a></p></details><details><summary>¿Y si suspendo?</summary><ul><li>Puedes pedir hacerlo otra vez en otra convocatoria.</li><li>El resultado va a tu historial militar, con confidencialidad. Cuenta en las evaluaciones para el ascenso, al pedir algunos cursos, para la idoneidad al renovar, para acceder a permanente y para ocupar destinos.</li></ul><p class="vl"><a href="#" data-ley="o15/a15">📖 Ver el texto literal</a></p></details><details><summary>Tengo 45 años o voy a cumplirlos</summary><ul><li>En el test periódico, la agilidad es para edades <b>inferiores a 45</b>. Con 45 cumplidos ya no se exige, aunque la tabla del BOE tenga una columna «41-45».</li><li>En las convocatorias de ingreso, mira la tuya. Por ejemplo, la de <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-8618" target="_blank" rel="noopener">los Cuerpos de Ingenieros de 2026</a> quita el circuito a quien ha cumplido <b>o cumple ese año</b> los 45.</li></ul><p class="vl"><a href="#" data-ley="o15/a10">📖 Ver el texto literal</a></p></details><details><summary>Tengo limitaciones médicas</summary><ul><li>Si te declararon apto con limitaciones tras un expediente, solo haces <b>las pruebas que puedas hacer</b>. Con esas te califican.</li><li>Lo decide el médico en el reconocimiento previo, según tu lesión o enfermedad y las limitaciones que te pusieron (<a href="#" data-ley="o15/a10">artículo 10.7</a>).</li></ul><p class="vl"><a href="#" data-ley="o15/a18">📖 Ver el texto literal</a></p></details><details><summary>Embarazo, parto y permisos</summary><ul><li>Puedes <b>pedir que se aplacen</b> las pruebas por embarazo, parto o permiso de maternidad. Se acredita con un certificado.</li><li>El médico del reconocimiento previo dice si la limitación es para todas las pruebas o solo para algunas.</li><li>Si no puedes hacerlas, te <b>valen y se prorrogan los resultados del ciclo anterior</b>.</li><li>El otro progenitor, si está en el permiso obligatorio: las pruebas físicas del <b>proceso selectivo</b> se le aplazan hasta los quince días siguientes a que termine.</li><li>En el ingreso se aplica el <a href="#" data-ley="rd309/a1-10">artículo 18 del RD 309/2021</a>: se guarda la plaza, condicionada a superar las pruebas aplazadas.</li></ul><p class="vl"><a href="#" data-ley="o15/a17">📖 Ver el texto literal</a></p></details><details><summary>Estoy destinado en el extranjero</summary><ul><li>Te valen las pruebas que tenías en vigor el día que te incorporaste al destino o a la comisión.</li><li>Al volver, siguen valiendo hasta el <b>31 de diciembre de ese año</b>, sin pasar de <b>cinco años</b> en total.</li></ul><p class="vl"><a href="#" data-ley="o15/a10">📖 Ver el texto literal</a></p></details><details><summary>Horas de deporte en el trabajo</summary><ul><li>El deporte figura en el horario de la unidad como un <b>acto más del servicio</b>.</li><li>Mínimo <b>tres horas semanales dentro de la jornada</b>. La instrucción físico militar no cuenta para esas horas (<a href="#" data-ley="plan/a1">Plan Integral, artículo 1.7</a>).</li><li>Si en tu puesto te exigen más, el tiempo de deporte tiene que subir en proporción.</li></ul><p class="vl"><a href="#" data-ley="o15/a19">📖 Ver el texto literal</a></p></details></section>
+<section class="card pxp"><h2 class="title">Artículo por artículo</h2><details><summary>Arts. 1, 2 y 3 · Qué regula y a quién</summary><ul><li>Un solo régimen para el ingreso, la formación, la salida de las academias y el test periódico (<a href="#" data-ley="o15/a1">art. 1</a> y <a href="#" data-ley="o15/a2">art. 2</a>).</li><li>Se aplica a los militares en <b>servicio activo</b>, a los alumnos y a quien se presenta a los procesos de ingreso.</li><li>También fija las marcas para que el personal de complemento de la Ley 17/1999 y de tropa y marinería pase a permanente.</li></ul><p class="vl"><a href="#" data-ley="o15/a3">📖 Ver el texto literal</a></p></details><details><summary>Art. 4 · Principios</summary><ul><li>Todos hacen <b>las mismas pruebas</b> periódicas, obligatorias, durante toda la carrera.</li><li>Las de ingreso dependen de lo que se exige al salir de la academia.</li><li>En el test periódico, la promoción interna y el cambio de cuerpo se tiene en cuenta la edad.</li></ul><p class="vl"><a href="#" data-ley="o15/a4">📖 Ver el texto literal</a></p></details><details><summary>Arts. 5 y 6 · Tropa y marinería</summary><ul><li>Las pruebas de ingreso y de salida son las cuatro del test periódico, sin natación (<a href="#" data-ley="o15/a6">art. 6</a>).</li><li>El resultado es «Apto» o «No Apto». Quien no es apto queda fuera del proceso y se lo notifica el Gestor del Área de Reclutamiento donde hizo las pruebas.</li></ul><p class="vl"><a href="#" data-ley="o15/a5">📖 Ver el texto literal</a></p></details><details><summary>Arts. 7 y 8 · Oficiales y suboficiales</summary><ul><li>Hacen las cuatro pruebas y, además, la de natación. Están descritas en el Anexo I (<a href="#" data-ley="o15/a8">art. 8</a>).</li><li>Las marcas mínimas de cada curso son las del Anexo III.</li><li>En la academia hay al menos <b>dos convocatorias por curso</b> y otra más si no las superas. Si tampoco apruebas esa, repites curso, y solo una vez por este motivo (<a href="#" data-ley="o711/n7">norma séptima de la Orden DEF/711/2022</a>). Si no las superas por segunda vez, causas baja en el centro, salvo por lesión o enfermedad (<a href="#" data-ley="o711/n21">norma vigesimoprimera</a>). En tropa, no superarla supone la baja en el centro.</li></ul><p class="vl"><a href="#" data-ley="o15/a7">📖 Ver el texto literal</a></p></details><details><summary>Art. 9 · Promoción interna y cambio de cuerpo</summary><ul><li>Puedes acreditar la aptitud con el <b>certificado del test periódico</b>, si está en vigor cuando lo diga la convocatoria.</li><li>Solo sirve para pruebas idénticas a las que se piden (<a href="#" data-ley="rd309/a8">RD 309/2021, artículo 8.4</a>).</li><li>Las marcas son las del Anexo III: las tienes en «Marcas».</li></ul><p class="vl"><a href="#" data-ley="o15/a9">📖 Ver el texto literal</a></p></details><details><summary>Art. 10 · Qué se evalúa y cada cuánto</summary><ul><li>Fuerza del tren superior, fuerza abdominal, resistencia y agilidad-velocidad.</li><li>Las tablas cambian según el sexo y la edad y, en algunos casos, según el destino.</li><li>Periodicidad, limitaciones médicas y destinos en el extranjero: están explicados arriba, en «Lo que más te afecta».</li><li>El reglamento de aptitud psicofísica de 2001 habla de un mínimo de una vez cada cinco años (<a href="#" data-ley="rd944/a6">RD 944/2001, artículo 6</a>); esta orden lo acorta a dos.</li></ul><p class="vl"><a href="#" data-ley="o15/a10">📖 Ver el texto literal</a></p></details><details><summary>Arts. 11 y 12 · Descripción y puntos</summary><ul><li>Las pruebas se describen en el Anexo I (<a href="#" data-ley="o15/a11">art. 11</a>) y los puntos salen del Anexo II: <a href="#" data-ley="o15/t1">flexiones</a>, <a href="#" data-ley="o15/t2">plancha</a>, <a href="#" data-ley="o15/t3">2.000 metros</a> y <a href="#" data-ley="o15/t4">agilidad</a>.</li><li>Con carácter general, 20 puntos en cada prueba para ser apto.</li><li>Las marcas de ingreso, formación y salida son las del Anexo III.</li></ul><p class="vl"><a href="#" data-ley="o15/a12">📖 Ver el texto literal</a></p></details><details><summary>Art. 13 · Quién examina</summary><ul><li><b>Oficiales y suboficiales (ingreso)</b>: un órgano asesor por cada proceso. Lo preside un oficial con título de profesor de Educación Física y los vocales son profesores e instructores.</li><li><b>Tropa y marinería (ingreso)</b>: lo decide el Gestor del Área de Reclutamiento, con al menos un militar que sea profesor, instructor o monitor.</li><li><b>Test periódico</b>: tribunales de las Juntas Centrales de Educación Física y Deportes, con al menos un profesor o instructor.</li></ul><p class="vl"><a href="#" data-ley="o15/a13">📖 Ver el texto literal</a></p></details><details><summary>Art. 14 · Informes</summary><ul><li>Los informes de condiciones físicas los firman oficiales con título de profesor de Educación Física. Se basan en las pruebas del Anexo II y en las complementarias aprobadas.</li></ul><p class="vl"><a href="#" data-ley="o15/a14">📖 Ver el texto literal</a></p></details><details><summary>Art. 15 · Efectos</summary><ul><li>Van al historial militar y cuentan para ascensos, cursos, compromisos, permanencia y destinos.</li><li>Si no eres apto, puedes pedir repetir en otra convocatoria.</li></ul><p class="vl"><a href="#" data-ley="o15/a15">📖 Ver el texto literal</a></p></details><details><summary>Art. 16 · Destinos con más exigencia</summary><ul><li>La Subsecretaría de Defensa y los Jefes de Estado Mayor pueden proponer al Ministerio <b>subir los puntos mínimos</b> o <b>añadir pruebas</b> en destinos concretos.</li><li>También pueden poner pruebas complementarias en la convocatoria de los cursos de perfeccionamiento.</li></ul><p class="vl"><a href="#" data-ley="o15/a16">📖 Ver el texto literal</a></p></details><details><summary>Art. 17 · Protección de la maternidad</summary><ul><li>Aplazamiento a petición de la interesada, certificado y prórroga del resultado anterior. Lo tienes explicado arriba.</li></ul><p class="vl"><a href="#" data-ley="o15/a17">📖 Ver el texto literal</a></p></details><details><summary>Art. 18 · Reconocimiento médico previo</summary><ul><li>Antes del test periódico hay un <b>reconocimiento médico</b>. La Inspección General de Sanidad de la Defensa elabora los protocolos y los criterios.</li><li>Quien es apto con limitaciones hace solo las pruebas que el médico determine.</li></ul><p class="vl"><a href="#" data-ley="o15/a18">📖 Ver el texto literal</a></p></details><details><summary>Art. 19 · Práctica deportiva</summary><ul><li>Tres horas semanales como mínimo, dentro de la jornada. Si suben la exigencia de tu puesto, sube también el tiempo.</li></ul><p class="vl"><a href="#" data-ley="o15/a19">📖 Ver el texto literal</a></p></details><details><summary>Art. 20 · Seguimiento</summary><ul><li>Una Comisión de Evaluación revisa los resultados, hace un informe anual y propone cambios al Consejo Superior del Deporte Militar.</li></ul><p class="vl"><a href="#" data-ley="o15/a20">📖 Ver el texto literal</a></p></details><details><summary>Art. 21 · Protección de datos</summary><ul><li>Tus resultados son confidenciales y solo se usan para gestionar las pruebas y para los efectos del artículo 15.</li><li>Puedes pedir el acceso, la rectificación, la supresión, la portabilidad, la limitación o la oposición ante el responsable del tratamiento o el Delegado de Protección de Datos de Defensa.</li><li>Cada convocatoria tiene que decir quién es el responsable.</li></ul><p class="vl"><a href="#" data-ley="o15/a21">📖 Ver el texto literal</a></p></details><details><summary>Reservistas voluntarios</summary><ul><li>Sus pruebas físicas de selección son las que diga su convocatoria.</li></ul><p class="vl"><a href="#" data-ley="o15/da1">📖 Ver el texto literal</a></p></details><details><summary>Acceso a permanente</summary><ul><li>Cambia el apartado de aptitud psicofísica del baremo de la Orden DEF/1341/2017. Las marcas y los puntos son ahora los del <a href="#" data-ley="o15/p5">apartado quinto del Anexo III</a>.</li></ul><p class="vl"><a href="#" data-ley="o15/da2">📖 Ver el texto literal</a></p></details><details><summary>Qué deroga y quién puede cambiarla</summary><ul><li>Deroga la Orden DEF/1078/2012 (salvo para quien ya estaba en la academia) y la Orden Ministerial 54/2014, la del test anterior.</li><li>La Subsecretaría puede modificar los tres anexos, es decir, <b>las pruebas, las tablas y las marcas</b>. Los Jefes de Estado Mayor pueden dictar normas de aplicación en su ejército (<a href="#" data-ley="o15/df1">final primera</a>).</li></ul><p class="vl"><a href="#" data-ley="o15/dd">📖 Ver el texto literal</a></p></details></section>
+</div>
 <div class="card xapp"><span class="title">📲 Comparte la app</span><p class="note">Si te ha servido, mándasela a un compañero.</p><button type="button" data-share data-title="Calculadora TGCF" data-text="Calculadora TGCF: puntuación de las pruebas físicas por sexo y edad. App no oficial." data-url="https://tgcf.appsfas.com/">↗ Compartir app</button><a href="https://t.me/+3g32uR4gTRBhN2U0" target="_blank" rel="noopener"><b>💬 Grupo de Telegram</b><small>Novedades, dudas y sugerencias de las apps FAS</small></a><span class="title" style="margin-top:16px">Más apps para militares</span><a href="https://baremo.appsfas.com/"><b>📊 Baremo permanencia</b><small>Calcula tu puntuación del baremo de permanencia</small></a><a href="https://fisicas.appsfas.com/"><b>⏱️ Pruebas de permanencia</b><small>Calculadora de las pruebas físicas de permanencia</small></a><a href="https://residencias.appsfas.com/"><b>🏖️ Residencias FAS</b><small>Precios, fechas y mapa de las residencias militares</small></a><a href="https://appsfas.com/"><b>📱 Todas las apps</b><small>appsfas.com</small></a></div>
 <p id="vis" class="note" hidden style="text-align:center;opacity:.85"></p><span class="yj" aria-hidden="true" style="display:block;text-align:center;font-size:9px;opacity:.25;letter-spacing:.06em;margin:2px 0 8px;user-select:none">yorch</span>
 </main>
@@ -147,7 +209,7 @@
   <div class="apto" id="apto"></div>
 </footer>
 
-<script src="tablas.js"></script>
+<script src="tablas.js"></script><script src="normas.js" defer></script>
 <script>
 const $ = id => document.getElementById(id);
 const MINIMO = 20; // puntuación mínima por prueba (casillas sombreadas en el BOE)
@@ -212,11 +274,11 @@ function calc(){
   if(conAgilidad){
     c=col('agilidad',g,sexo);
     const raw=$('agilidad').value.trim().replace(',','.');
-    const t = raw===''||isNaN(raw)?null:Math.ceil(Math.round(Number(raw)*1000)/100); // décimas, redondeo hacia arriba
+    const t = raw===''||isNaN(raw)?null:Math.floor(Math.round(Number(raw)*1000)/100); // décima inferior, sin centésimas (Anexo I, 1.3.c.4)
     res.agilidad = t==null?null:ptsMenos(TABLAS.agilidad,c,t);
   }
 
-  const pruebas = conAgilidad?['flexo','plancha','carrera','agilidad']:['flexo','plancha','carrera'];
+  const pruebas = conAgilidad?['flexo','plancha','agilidad','carrera']:['flexo','plancha','carrera'];
   let total=0, suspende=false, completas=true;
   for(const p of ['flexo','plancha','carrera','agilidad']){
     const activa=pruebas.includes(p);
@@ -232,7 +294,7 @@ function calc(){
   $('max').textContent=max;
   $('nota').textContent=(total/max*10).toFixed(2);
   const apto=$('apto');
-  if(suspende){apto.textContent='NO APTO: alguna prueba por debajo de '+MINIMO+' pts';apto.style.color='var(--red)';}
+  if(suspende){apto.textContent='NO APTO: alguna prueba por debajo de '+MINIMO+' pts';apto.style.color='#fca5a5';}
   else if(completas){apto.textContent='APTO';apto.style.color='var(--green)';}
   else apto.textContent='';
 }
@@ -261,7 +323,52 @@ $('bMax').onclick=()=>rellenar(100,'bMax');
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{$('bMin').classList.remove('on');$('bMax').classList.remove('on');calc();}));
 calc();
 
-const VERSION='1.14';$('ver').textContent=VERSION;
+// Marcas del Anexo III de la Orden DEF/15/2026, sacadas de las tablas del BOE: [fases, hombres, mujeres]; cada fila es una fase
+const MARCAS=[[["Ingreso","Al finalizar la fase de formación militar general","Al finalizar la enseñanza de formación"],[["9","40 s","11:54","15,4 s"],["13","44 s","11:46","15,2 s"],["15","48 s","11:30","15,0 s"]],[["5","40 s","12:58","17,1 s"],["7","44 s","12:42","16,9 s"],["8","48 s","12:34","16,7 s"]]],[["Ingreso carrera y complemento","Curso 1.º","Curso 2.º","Curso 3.º","Curso 4.º","Curso 5.º"],[["18","44 s","10:10","15,0 s","1:00"],["20","48 s","9:54","14,8 s","59 s"],["22","52 s","9:36","14,6 s","58 s"],["24","56 s","9:22","14,4 s","56 s"],["26","1:00","9:06","14,2 s","55 s"],["28","1:04","8:50","14,0 s","54 s"]],[["10","44 s","11:14","16,7 s","1:08"],["12","48 s","10:56","16,5 s","1:07"],["13","52 s","10:42","16,3 s","1:06"],["14","56 s","10:26","16,1 s","1:04"],["15","1:00","10:10","15,9 s","1:03"],["16","1:04","9:54","15,7 s","1:02"]]],[["Ingreso","Curso 1.º","Curso 2.º"],[["9","44 s","11:38","15,6 s","1:22"],["13","50 s","11:06","15,4 s","1:21"],["14","52 s","10:42","15,3 s","1:12"]],[["6","44 s","12:02","17,0 s","1:35"],["7","50 s","11:46","16,9 s","1:34"],["7","52 s","11:22","16,8 s","1:20"]]],[["Ingreso","Al finalizar el periodo de formación (un año)"],[["9","44 s","11:38","15,6 s","1:22"],["13","50 s","11:06","15,4 s","1:19"]],[["6","44 s","12:02","17,0 s","1:35"],["7","50 s","11:46","16,9 s","1:34"]]],[["Ingreso","Curso 1.º","Curso 2.º","Curso 3.º","Curso 4.º","Curso 5.º","Curso 6.º"],[["14","44 s","10:42","15,6 s","1:11"],["15","48 s","10:26","15,4 s","1:10"],["16","52 s","10:10","15,2 s","1:09"],["17","56 s","9:54","15,0 s","1:08"],["18","1:00","9:46","14,8 s","1:07"],["18","1:00","9:46","14,8 s","1:07"],["18","1:00","9:46","14,8 s","1:07"]],[["7","44 s","11:46","16,9 s","1:21"],["8","48 s","11:30","16,8 s","1:20"],["9","52 s","11:14","16,7 s","1:19"],["10","56 s","10:56","16,6 s","1:18"],["11","1:00","10:50","16,5 s","1:17"],["11","1:00","10:50","16,5 s","1:17"],["11","1:00","10:50","16,5 s","1:17"]]],[[""],[["+55","+4:00","-6:51","-12,8 s"],["44-55","4:00 - 2:40","6:51- 8:10","12,8 s - 13,7 s"],["34-43","2:39 - 1:25","8:11- 9:30","13,8 s - 14,8 s"],["24-33","1:24 - 0:40","9:31 - 10:50","14,9 s - 15,2 s"],["11-23","0:39 - 0:25","10:51 - 12:10","15,3 s - 16,2"],["0-10","-0:25","+12:10","+16,2 s"]],[["+37","+4:00","-7:55","-14,1 s"],["30-37","4:00 - 2:40","7:55- 9:14","14,1 s - 14,8 s"],["22-29","2:39 - 1:25","9:15 - 10:34","14,9 s - 15,8 s"],["14-21","1:24 - 0:40","10:35 - 11:54","15,9 s - 16,8 s"],["6-13","0:39 - 0:25","11:55 - 13:54","16,9 s - 17,8 s"],["0-5","-0:25","+13:54","+17,8 s"]]],[["Ingreso","Curso 1.º","Curso 2.º","Curso 3.º","Curso 4.º","Curso 5.º","Curso 6.º"],[["9","44 s","10:56","1:22"],["11","48 s","10:50","1:19"],["13","52 s","10:40","1:12"],["15","56 s","10:30","1:05"],["17","56 s","10:20","1:05"],["18","56 s","10:10","1:05"],["18","56 s","10:10","1:05"]],[["7","44 s","11:46","1:35"],["8","48 s","11:30","1:30"],["9","52 s","11:14","1:20"],["10","56 s","11:06","1:10"],["10","56 s","10:50","1:10"],["11","56 s","10:50","1:10"],["11","56 s","10:50","1:10"]]]];
+const PROCESOS=[
+  ['Tropa y marinería',0,'p1',0],
+  ['Oficiales y suboficiales: Cuerpos Generales e Infantería de Marina',1,'p2',1],
+  ['Oficiales de Intendencia, e Ingenieros de la Armada',2,'p3',2],
+  ['Ingenieros de Tierra y Aire, escalas técnicas de Ingenieros y Cuerpos Comunes (Jurídico, Intervención, Sanidad, Músicas)',3,'p4',2],
+  ['Medicina (Sanidad), sin titulación universitaria',4,'p4',1],
+  ['Acceso a permanente: puntos del concurso',5,'p5',0]];
+const N45='Para mayores de 45 la orden solo pone tabla propia en los apartados segundo y cuarto.4 del Anexo III. En este proceso no dice nada: consulta tu convocatoria.';
+$('mProc').innerHTML=PROCESOS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+function marcas(){
+  const p=PROCESOS[$('mProc').value],perm=p[1]===5,m45=$('m45').checked&&!perm&&p[1]!==0,propia=m45&&p[3]===1;
+  $('mEdadL').hidden=perm||p[1]===0;$('mEdadL').style.display=$('mEdadL').hidden?'none':'';
+  const T=MARCAS[propia?6:p[1]],F=T[$('mSexo').value==='F'?2:1],ref=propia?'p6':p[2],nat=!propia&&F[0].length===5;
+  const cab=['Flexio­nes','Plan­cha'].concat(['2.000 m'],propia?[]:['Agili­dad'],nat||propia?['50 m na­do']:[]);
+  const fase=perm?[5,4,3,2,1,0].map(n=>n+(n===1?' punto':' puntos')):T[0].map(f=>f.replace('Al finalizar la fase de formación militar general','Fin de la formación militar general').replace(/Al finalizar la\s+enseñanza de\s+formación/,'Fin de la enseñanza de formación').replace(/Al finalizar el periodo de\s+formación\s+\(un año\)/,'Fin de la formación (un año)').replace('Ingreso carrera y complemento','Ingreso').replace('Curso ','Curso '));
+  const v=x=>perm?x.replace(/^\+/,'más de ').replace(/^-/,'menos de ').replace(/ ?- /,' a ').replace(/^(\d+)-(\d+)$/,'$1 a $2').replace(/ s a/,' a').replace(/ s$/,' s'):x.replace(' s',' s');
+  let n=[];
+  if(perm)n=['Cada prueba da de 0 a 5 puntos. La tabla del BOE pone un <b>máximo de 15 puntos</b> en total.','En hombres, 55 flexiones son 4 puntos; los 5 puntos son con más de 55. En mujeres, igual con 37.','Es solo la parte física del concurso. El baremo completo está en la <a href="https://baremo.appsfas.com/">app del baremo</a>.'];
+  else{
+    if(m45&&p[3]===2)n.push(N45);
+    if(propia)n.push('Es la tabla del apartado sexto, que no incluye el circuito de agilidad.');
+    if(propia&&p[1]===1)n.push('Llega hasta el curso 6.º porque es común con Medicina. En los Cuerpos Generales, la tabla normal acaba en 5.º.');
+    if(p[1]===0)n.push('Las marcas son iguales para cualquier edad.');
+    if([1,4].includes(p[1]))n.push(p[1]===1?'Si la convocatoria exige titulación universitaria o de técnico superior, la marca de <b>ingreso</b> es la del <b>curso anterior</b> al que te incorporas.':'Si entras con créditos ya adquiridos, la marca de <b>ingreso</b> es la del <b>curso anterior</b> al que te incorporas.');
+    if([2,3].includes(p[1]))n.push('Para ser militar de complemento se piden las mismas marcas que para militar de carrera.');
+    if(p[1]===3)n.push('En los Cuerpos Comunes, las marcas de salida se tienen que alcanzar una vez durante el curso y al menos un mes antes de que acabe el plan de estudios.');
+    if(p[1]===2)n.push('En el curso 2.º, el BOE escribe «10,42´´» y «11,22´´» en los 2.000 metros. Se entiende que son minutos y segundos.');
+    n.unshift('Tienes que alcanzar <b>todas</b> las marcas de la fila.');n.push('Mira siempre tu convocatoria: ahí están los requisitos, las fechas y los certificados que piden.');
+  }
+  $('mOut').innerHTML=`<h2 class="title">${perm?'Puntos por marca':'Marcas mínimas'}</h2><table><thead><tr><th scope="col">${perm?'Puntos':'Fase'}</th>${cab.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${F.map((r,i)=>`<tr><th scope="row">${fase[i]}</th>${r.map(x=>`<td>${v(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>${n.map(x=>`<p class="note">${x}</p>`).join('')}<p style="margin:0"><a href="#" data-ley="o15/${ref}" style="display:inline-flex;align-items:center;min-height:44px;font-weight:700">📖 Ver el texto literal</a></p>`;
+}
+['mProc','mSexo','m45'].forEach(i=>$(i).addEventListener('input',marcas));
+$('mSexo').addEventListener('input',()=>{$('sexo').value=$('mSexo').value;calc()});
+$('sexo').addEventListener('input',()=>{$('mSexo').value=$('sexo').value;marcas()});
+marcas();
+function ir(v){
+  document.body.dataset.v=v;
+  document.querySelectorAll('.vista').forEach(e=>e.hidden=e.id!=='v-'+v);
+  document.querySelectorAll('.tabs button').forEach(b=>b.dataset.ir===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(!b)return;e.preventDefault();ir(b.dataset.ir);
+  const n=document.querySelector('.tabs');if(n.getBoundingClientRect().top<0)n.scrollIntoView()});
+
+const VERSION='1.15';$('ver').textContent=VERSION;
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
   if(m&&m[1]!==VERSION){$('updt').textContent='Versión '+m[1]+' disponible';$('upd').hidden=false}}catch(e){}}
 $('updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
@@ -322,7 +429,7 @@ if('serviceWorker' in navigator){
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-16-v9',items:['Nuevo grupo de Telegram de las apps FAS: lo tienes en «Comparte la app», al final de la página.','Nuevo botón «Compartir app» y enlaces a las otras apps para militares, al final de la página.','Al final de la página se ven, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada. Las visitas se cuentan de forma anónima, sin datos personales.','Corregido: desde los 45 años ya no se pide el circuito de agilidad.']};
+  var NOV={id:'2026-12-23-v15',items:['Nuevo apartado «Marcas»: lo que se pide para entrar y en cada curso, en tropa, suboficiales, oficiales, promoción interna y acceso a permanente.','Nuevo apartado «Pruebas»: cómo se hace cada una, qué no vale y cuántos intentos tienes.','Nuevo apartado «Norma»: la Orden DEF/15/2026 explicada artículo por artículo y su texto literal completo, también sin conexión.','Corregido: en agilidad, las centésimas se quitan en lugar de redondear hacia arriba, como dice la norma.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
